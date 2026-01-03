@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="tk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Web Scraper Pro</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-robot"></i>
+          <h1>AI Web Scraper Pro</h1>
+        </div>
+        <div class="header-actions">
+          <a href="/about" class="btn-icon" title="Biz barada">
+            <i class="fas fa-info-circle"></i>
+          </a>
+          <button class="btn-icon" id="historyBtn" title="Geçmiş">
+            <i class="fas fa-history"></i>
+          </button>
+          <button class="btn-icon" id="clearCacheBtn" title="Cache-i arassala">
+            <i class="fas fa-broom"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Input Section -->
+      <section class="scrape-section">
+        <div class="card">
+          <h2><i class="fas fa-cog"></i> Sazlamalar</h2>
+          
+          <form id="scrapeForm">
+            <div class="form-group">
+              <label for="url">
+                <i class="fas fa-link"></i> Web sahypa URL
+              </label>
+              <input type="text" id="url" placeholder="https://example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="selector">
+                <i class="fas fa-code"></i> CSS Selector (opsiýonal)
+              </label>
+              <input type="text" id="selector" placeholder=".article p, .content, h2">
+              <small>Boş goysaňyz, ähli esasy tekstler alynýar</small>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="max_items">
+                  <i class="fas fa-list-ol"></i> Maksimum elementler
+                </label>
+                <input type="number" id="max_items" value="20" min="1" max="100">
+              </div>
+
+              <div class="form-group">
+                <label for="wait_time">
+                  <i class="fas fa-clock"></i> Garaşma wagty (s)
+                </label>
+                <input type="number" id="wait_time" value="3" min="1" max="10">
+              </div>
+            </div>
+
+            <!-- Advanced Options -->
+            <div class="advanced-options">
+              <h3 onclick="toggleAdvanced()">
+                <i class="fas fa-chevron-down"></i> Giňişleýin sazlamalar
+              </h3>
+              <div class="options-content" id="advancedOptions">
+                <div class="checkbox-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="js_render">
+                    <span><i class="fas fa-js"></i> JavaScript render</span>
+                  </label>
+
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="extract_meta" checked>
+                    <span><i class="fas fa-info-circle"></i> Metadata al</span>
+                  </label>
+
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="extract_images">
+                    <span><i class="fas fa-image"></i> Suratlary al</span>
+                  </label>
+
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="extract_links">
+                    <span><i class="fas fa-external-link-alt"></i> Linkleri al</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-download"></i> Başla
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Results Section -->
+      <section class="results-section">
+        <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+          <div class="spinner"></div>
+          <p>Maglumatlar ýüklenýär...</p>
+        </div>
+
+        <div id="result"></div>
+      </section>
+    </main>
+
+    <!-- History Modal -->
+    <div id="historyModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2><i class="fas fa-history"></i> Geçmiş</h2>
+          <button class="close-btn" onclick="closeHistory()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body" id="historyContent">
+          <p class="text-muted">Heniz geçmiş ýok</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
