@@ -17,13 +17,26 @@
           <h1>AI Web Scraper Pro</h1>
         </div>
         <div class="header-actions">
-          <a href="/about" class="btn-icon" title="Biz barada">
+          <div class="theme-language-controls">
+            <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+              <i class="fas fa-moon"></i>
+            </button>
+            <div class="language-switcher">
+              <button class="lang-btn active" data-lang="tk">
+                <i class="fas fa-flag"></i> TM
+              </button>
+              <button class="lang-btn" data-lang="en">
+                <i class="fas fa-flag"></i> EN
+              </button>
+            </div>
+          </div>
+          <a href="/about" class="btn-icon" data-i18n-title="aboutTitle">
             <i class="fas fa-info-circle"></i>
           </a>
-          <button class="btn-icon" id="historyBtn" title="Geçmiş">
+          <button class="btn-icon" id="historyBtn" data-i18n-title="historyTitle">
             <i class="fas fa-history"></i>
           </button>
-          <button class="btn-icon" id="clearCacheBtn" title="Cache-i arassala">
+          <button class="btn-icon" id="clearCacheBtn" data-i18n-title="clearCacheTitle">
             <i class="fas fa-broom"></i>
           </button>
         </div>
@@ -35,35 +48,35 @@
       <!-- Input Section -->
       <section class="scrape-section">
         <div class="card">
-          <h2><i class="fas fa-cog"></i> Sazlamalar</h2>
+          <h2><i class="fas fa-cog"></i> <span data-i18n="settingsTitle">Sazlamalar</span></h2>
           
           <form id="scrapeForm">
             <div class="form-group">
               <label for="url">
-                <i class="fas fa-link"></i> Web sahypa URL
+                <i class="fas fa-link"></i> <span data-i18n="urlLabel">Web sahypa URL</span>
               </label>
-              <input type="text" id="url" placeholder="https://example.com" required>
+              <input type="text" id="url" data-i18n-placeholder="urlPlaceholder" placeholder="https://example.com" required>
             </div>
 
             <div class="form-group">
               <label for="selector">
-                <i class="fas fa-code"></i> CSS Selector (opsiýonal)
+                <i class="fas fa-code"></i> <span data-i18n="selectorLabel">CSS Selector (opsiýonal)</span>
               </label>
-              <input type="text" id="selector" placeholder=".article p, .content, h2">
-              <small>Boş goysaňyz, ähli esasy tekstler alynýar</small>
+              <input type="text" id="selector" data-i18n-placeholder="selectorPlaceholder" placeholder=".article p, .content, h2">
+              <small data-i18n="selectorHint">Boş goysaňyz, ähli esasy tekstler alynýar</small>
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label for="max_items">
-                  <i class="fas fa-list-ol"></i> Maksimum elementler
+                  <i class="fas fa-list-ol"></i> <span data-i18n="maxItemsLabel">Maksimum elementler</span>
                 </label>
                 <input type="number" id="max_items" value="20" min="1" max="100">
               </div>
 
               <div class="form-group">
                 <label for="wait_time">
-                  <i class="fas fa-clock"></i> Garaşma wagty (s)
+                  <i class="fas fa-clock"></i> <span data-i18n="waitTimeLabel">Garaşma wagty (s)</span>
                 </label>
                 <input type="number" id="wait_time" value="3" min="1" max="10">
               </div>
@@ -72,35 +85,55 @@
             <!-- Advanced Options -->
             <div class="advanced-options">
               <h3 onclick="toggleAdvanced()">
-                <i class="fas fa-chevron-down"></i> Giňişleýin sazlamalar
+                <i class="fas fa-chevron-down"></i> <span data-i18n="advancedOptions">Giňişleýin sazlamalar</span>
               </h3>
               <div class="options-content" id="advancedOptions">
                 <div class="checkbox-group">
                   <label class="checkbox-label">
                     <input type="checkbox" id="js_render">
-                    <span><i class="fas fa-js"></i> JavaScript render</span>
+                    <span><i class="fas fa-js"></i> <span data-i18n="jsRender">JavaScript render</span></span>
                   </label>
 
                   <label class="checkbox-label">
                     <input type="checkbox" id="extract_meta" checked>
-                    <span><i class="fas fa-info-circle"></i> Metadata al</span>
+                    <span><i class="fas fa-info-circle"></i> <span data-i18n="extractMeta">Metadata al</span></span>
                   </label>
 
                   <label class="checkbox-label">
                     <input type="checkbox" id="extract_images">
-                    <span><i class="fas fa-image"></i> Suratlary al</span>
+                    <span><i class="fas fa-image"></i> <span data-i18n="extractImages">Suratlary al</span></span>
                   </label>
 
                   <label class="checkbox-label">
                     <input type="checkbox" id="extract_links">
-                    <span><i class="fas fa-external-link-alt"></i> Linkleri al</span>
+                    <span><i class="fas fa-external-link-alt"></i> <span data-i18n="extractLinks">Linkleri al</span></span>
+                  </label>
+
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="extract_videos">
+                    <span><i class="fas fa-video"></i> <span data-i18n="extractVideos">Wideolary al</span></span>
+                  </label>
+
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="extract_audio">
+                    <span><i class="fas fa-headphones"></i> <span data-i18n="extractAudio">Audio al</span></span>
+                  </label>
+
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="extract_tables">
+                    <span><i class="fas fa-table"></i> <span data-i18n="extractTables">Tablisalary al</span></span>
+                  </label>
+
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="extract_code">
+                    <span><i class="fas fa-code"></i> <span data-i18n="extractCode">Kod bloklary al</span></span>
                   </label>
                 </div>
               </div>
             </div>
 
             <button type="submit" class="btn-primary">
-              <i class="fas fa-download"></i> Başla
+              <i class="fas fa-download"></i> <span data-i18n="startButton">Başla</span>
             </button>
           </form>
         </div>
@@ -110,7 +143,7 @@
       <section class="results-section">
         <div id="loadingIndicator" class="loading-indicator" style="display: none;">
           <div class="spinner"></div>
-          <p>Maglumatlar ýüklenýär...</p>
+          <p data-i18n="loading">Maglumatlar ýüklenýär...</p>
         </div>
 
         <div id="result"></div>
@@ -121,18 +154,19 @@
     <div id="historyModal" class="modal">
       <div class="modal-content">
         <div class="modal-header">
-          <h2><i class="fas fa-history"></i> Geçmiş</h2>
+          <h2><i class="fas fa-history"></i> <span data-i18n="historyModalTitle">Geçmiş</span></h2>
           <button class="close-btn" onclick="closeHistory()">
             <i class="fas fa-times"></i>
           </button>
         </div>
         <div class="modal-body" id="historyContent">
-          <p class="text-muted">Heniz geçmiş ýok</p>
+          <p class="text-muted" data-i18n="noHistory">Heniz geçmiş ýok</p>
         </div>
       </div>
     </div>
   </div>
 
   <script src="/static/main.js"></script>
+  <script src="/static/i18n.js"></script>
 </body>
 </html>
